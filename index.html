@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הבית במצפה ימים</title>
+<meta name="claude:search" content="דף מעקב לפרויקט בניית בית פרטי על מגרש משופע: חתך מאויר של הבית בשלוש קומות, מפת דרכים מהקנייה ועד טופס 4, השוואה בין שתי תוכניות אדריכליות, רשימת בעיות פתוחות, שאלות לאדריכל ויומן הוצאות. בצבעי אבן בהירה וכחול, בעברית מימין לשמאל. דומה ללוח פרויקט או תיק בנייה משפחתי.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1e9da,#121a2c);
+--card:light-dark(#fbf7ef,#1b2540);
+--ink:light-dark(#1d2640,#eef0f6);
+--soft:light-dark(#5b6378,#a9b1c6);
+--blue:light-dark(#2557a7,#7fa8ff);
+--blueBg:light-dark(#2557a7,#20366a);
+--sun:#f0a531;
+--line:light-dark(#d8ccb5,#2c3a5e);
+--stone:light-dark(#e3d6bd,#3a4566);
+--stone2:light-dark(#d2c19f,#2d3754);
+--earth:light-dark(#b89a6e,#4a4033);
+--sky1:light-dark(#cfe3f5,#0e1630);--sky2:light-dark(#f6efe0,#24305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Fb Tamlil","FbTamlil","Tamlil",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+h3{font-size:20px}
+p{margin:.4em 0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.bh{position:absolute;top:10px;right:max(5vw,16px);font-size:15px;color:var(--soft)}
+header{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2));padding-top:44px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.lead{font-size:20px;color:var(--ink);max-width:34ch}
+.now{display:inline-block;background:var(--blueBg);color:#fff;border-radius:999px;padding:6px 16px;font-size:16px;margin-bottom:14px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.fig{background:var(--card);border-radius:14px;padding:14px}
+.fig b{display:block;white-space:nowrap;font-size:clamp(19px,2.4vw,28px);color:var(--blue);line-height:1.1}
+.fig span{font-size:14px;color:var(--soft)}
+svg{display:block;width:100%;height:auto}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--card);border-block:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--bg);font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--blueBg);color:#fff;outline:none}
+.sub{color:var(--soft);margin-bottom:18px}
+/* מפת דרכים */
+.road{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.road li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:14px;padding:14px}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);color:var(--soft);border:2px solid var(--line)}
+.done .dot{background:var(--blue);color:#fff;border-color:var(--blue)}
+.here{outline:3px solid var(--sun)}
+.here .dot{background:var(--sun);color:#1d2640;border-color:var(--sun)}
+.road small{display:block;color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--sun);color:#1d2640;margin-inline-start:6px;vertical-align:middle}
+/* ציר זמן */
+.tl{border-inline-start:3px solid var(--blue);padding-inline-start:18px;margin:0;list-style:none}
+.tl li{position:relative;padding:6px 0 14px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-26px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
+.tl li.bad::before{background:var(--sun)}
+.tl time{font-weight:700;color:var(--blue);display:block;font-size:15px}
+/* השוואה */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.floor{background:var(--card);border-radius:14px;padding:16px}
+.floor h3{margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:15px}
+.row b{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.warn{margin-top:12px;background:var(--sun);color:#1d2640;border-radius:10px;padding:10px 12px;font-size:15px}
+.bar{height:16px;border-radius:8px;background:var(--blue);margin:4px 0 2px}
+.bar.y{background:var(--sun)}
+/* רשימות */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border-radius:14px;padding:18px}
+.box ul,.box ol{margin:.3em 0;padding-inline-start:1.2em}
+.box li{margin:.35em 0}
+.chk{list-style:none;padding:0!important}
+.chk li{display:flex;gap:10px;align-items:flex-start}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--blue);flex:none}
+.chk label{cursor:pointer}
+/* כסף */
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.total{background:var(--blueBg);color:#fff;border-radius:16px;padding:22px}
+.total b{display:block;font-size:clamp(34px,5vw,48px);line-height:1.05}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);font-size:16px}
+th{font-size:14px;color:var(--soft);font-weight:400}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.q td{background:light-dark(#fff3d9,#3a3220)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.p{background:var(--card);border-radius:14px;padding:14px}
+.p b{display:block;font-size:18px}
+.p span{color:var(--soft);font-size:15px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero,.money{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="bh">ב"ה</div>
+  <div class="in hero">
+    <div>
+      <span class="now">עכשיו: שלב התכנון</span>
+      <h1>הבית במצפה ימים</h1>
+      <p class="lead">התכנון נתקע בין שני אדריכלים. הצעד הבא: לברר מה מותר לבנות לפי תיק המידע, ולבחור אדריכל שיגיש את הבקשה להיתר.</p>
+      <div class="figs">
+        <div class="fig"><b>492,207 ₪</b><span>הוצאנו עד היום</span></div>
+        <div class="fig"><b>3 קומות</b><span>על מגרש משופע</span></div>
+        <div class="fig"><b>2 + צימר</b><span>2 דירות וצימר (החלטה מינואר)</span></div>
+      </div>
+    </div>
+    <svg viewBox="0 0 640 420" role="img" aria-label="חתך של הבית על המדרון: קומת כניסה מהרחוב, ומתחתיה שתי קומות שיוצאות לגינה">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a531"/></linearGradient>
+      </defs>
+      <circle cx="110" cy="78" r="38" fill="url(#sun)"/>
+      <path d="M0 150 Q120 110 230 140 T460 120 T640 135 V420 H0Z" fill="var(--stone)" opacity=".55"/>
+      <!-- אדמה משופעת: רחוב מימין גבוה, גינה משמאל נמוכה -->
+      <path d="M640 168 L470 168 L470 420 L640 420Z" fill="var(--earth)"/>
+      <path d="M0 330 L150 322 L150 420 L0 420Z" fill="var(--earth)" opacity=".9"/>
+      <rect x="470" y="160" width="170" height="10" fill="var(--soft)" opacity=".6"/>
+      <text x="560" y="152" text-anchor="middle" font-size="17" fill="var(--ink)" font-family="Fb Tamlil,system-ui">רחוב</text>
+      <!-- קומת כניסה -->
+      <rect x="230" y="96" width="240" height="72" fill="var(--card)" stroke="var(--blue)" stroke-width="4"/>
+      <rect x="250" y="116" width="34" height="34" fill="var(--sky1)" stroke="var(--blue)" stroke-width="2"/>
+      <rect x="300" y="116" width="34" height="34" fill="var(--sky1)" stroke="var(--blue)" stroke-width="2"/>
+      <rect x="430" y="118" width="22" height="50" fill="var(--blue)"/>
+      <text x="370" y="140" text-anchor="middle" font-size="17" fill="var(--ink)" font-family="Fb Tamlil,system-ui">קומת כניסה</text>
+      <!-- קומה -1 -->
+      <rect x="190" y="168" width="280" height="80" fill="var(--card)" stroke="var(--blue)" stroke-width="4"/>
+      <rect x="160" y="236" width="30" height="12" fill="var(--soft)" opacity=".5"/>
+      <rect x="205" y="188" width="40" height="40" fill="var(--sky1)" stroke="var(--blue)" stroke-width="2"/>
+      <text x="345" y="214" text-anchor="middle" font-size="17" fill="var(--ink)" font-family="Fb Tamlil,system-ui">קומה ‎-1 · דירה וצימר</text>
+      <!-- קומה -2 -->
+      <rect x="150" y="248" width="320" height="80" fill="var(--stone2)" stroke="var(--blue)" stroke-width="4" stroke-dasharray="10 6"/>
+      <rect x="165" y="268" width="40" height="40" fill="var(--sky1)" stroke="var(--blue)" stroke-width="2"/>
+      <text x="330" y="286" text-anchor="middle" font-size="17" fill="var(--ink)" font-family="Fb Tamlil,system-ui">קומה ‎-2 · דירה / יחידה</text>
+      <text x="330" y="310" text-anchor="middle" font-size="14" fill="var(--soft)" font-family="Fb Tamlil,system-ui">כאן התוכניות הכי שונות</text>
+      <!-- גינה ועצים -->
+      <rect x="0" y="322" width="150" height="8" fill="var(--soft)" opacity=".35"/>
+      <circle cx="60" cy="292" r="26" fill="light-dark(#8aa66b,#47603a)"/><rect x="56" y="300" width="8" height="24" fill="#6b5236"/>
+      <circle cx="118" cy="300" r="18" fill="light-dark(#9db97c,#53704a)"/><rect x="115" y="306" width="6" height="18" fill="#6b5236"/>
+      <text x="75" y="362" text-anchor="middle" font-size="17" fill="var(--ink)" font-family="Fb Tamlil,system-ui">גינה</text>
+      <text x="320" y="400" text-anchor="middle" font-size="14" fill="var(--soft)" font-family="Fb Tamlil,system-ui">חתך להמחשה בלבד, לא בקנה מידה</text>
+    </svg>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="ניווט בדף">
+  <a href="#road">מפת דרכים</a><a href="#next">מה עושים עכשיו</a><a href="#plans">שתי התוכניות</a><a href="#issues">בעיות פתוחות</a><a href="#story">מה קרה עד היום</a><a href="#money">כסף</a><a href="#people">מי מעורב</a>
+</nav>
+
+<section class="band" id="road"><div class="in">
+  <h2>מפת דרכים: מהמגרש ועד המפתח</h2>
+  <p class="sub">השלבים הרגילים בבניית בית פרטי. הכחולים מאחורינו, הכתום הוא איפה שאנחנו עכשיו.</p>
+  <ol class="road" id="roadList"></ol>
+</div></section>
+
+<section class="band" id="next" style="background:var(--card)"><div class="in">
+  <h2>מה עושים עכשיו</h2>
+  <p class="sub">כדי לצאת מהתקיעה. הסימונים נשמרים רק בדפדפן הזה.</p>
+  <div class="two">
+    <div class="box" style="background:var(--bg)">
+      <h3>לברר מיד</h3>
+      <ul class="chk" id="todo"></ul>
+    </div>
+    <div class="box" style="background:var(--bg)">
+      <h3>לשאול כל אדריכל לפני שבוחרים</h3>
+      <ol id="ask"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="plans"><div class="in">
+  <h2>שתי התוכניות, קומה מול קומה</h2>
+  <p class="sub">עמוס רומנו (תוכניות להיתר) מול יוסי דהן (דהן סטודיו, 31.5.2026). השטחים לקוחים מהשרטוטים ששלחת למענדי ב-21.12.2026.</p>
+  <div class="cols" id="floors"></div>
+  <div class="box" style="margin-top:14px">
+    <h3>שטח כולל</h3>
+    <p style="font-size:15px;color:var(--soft)">אצל יוסי: 298.3 מ"ר בסך הכול. אצל רומנו לא מצאתי טבלת שטחים כוללת. לפי מה שכתב בקבוצה: בקומת הכניסה עד 40 מ"ר שטח עיקרי ועוד 20 מ"ר שטח שירות, יחידה של כ-35 מ"ר בקומה ‎-1 ויחידה של כ-70 מ"ר בקומה ‎-2.</p>
+    <div style="font-size:15px">יחידה בקומה ‎-2 לפי רומנו (כ-70 מ"ר)</div><div class="bar" style="width:83%"></div>
+    <div style="font-size:15px">דירה בקומה ‎-2 אצל יוסי (84 מ"ר)</div><div class="bar y" style="width:100%"></div>
+  </div>
+</div></section>
+
+<section class="band" id="issues" style="background:var(--card)"><div class="in">
+  <h2>בעיות פתוחות בתוכנית</h2>
+  <p class="sub">ההערות שעלו בשיחה עם יוסי (21.11.2025) ובהודעות שלך לישראל (19.1.2026).</p>
+  <div class="two">
+    <div class="box" style="background:var(--bg)"><h3>קומת הכניסה</h3><ul id="iss1"></ul></div>
+    <div class="box" style="background:var(--bg)"><h3>קומות הדירות</h3><ul id="iss2"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="story"><div class="in">
+  <h2>מה קרה עד היום</h2>
+  <p class="sub">מתוך הקבוצות "הדרך לבית בעז"ה", "תכנון בית מגרש 1034" והצ'אט עם מענדי. ההודעות הקוליות לא נכללו.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="money" style="background:var(--card)"><div class="in">
+  <h2>כסף</h2>
+  <p class="sub">לפי היומן בקבוצת "מגרש 770". לפני נובמבר 2025 רשום רק סכום כולל.</p>
+  <div class="money">
+    <div class="total"><span>סך הכול עד 5.11.2026</span><b>492,207 ₪</b><span style="opacity:.85;font-size:15px">כולל קניית המגרש. המשכנתא עצמה לא מפורטת כאן.</span></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>תאריך</th><th>על מה</th><th>סכום</th><th>מצטבר</th></tr></thead><tbody id="pay"></tbody></table></div>
+  </div>
+  <div class="box" style="margin-top:14px;background:var(--bg)">
+    <h3>הוצאות צפויות שעוד לא שולמו</h3>
+    <ul id="future"></ul>
+    <p style="font-size:14px;color:var(--soft)">הסכומים כאן לא ידועים עדיין. מה שכתוב בסוגריים הוא מה שנאמר בקבוצות.</p>
+  </div>
+</div></section>
+
+<section class="band" id="people"><div class="in">
+  <h2>מי מעורב</h2>
+  <div class="people" id="ppl"></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="in">עודכן לאחרונה: 21.12.2026. לעדכון הדף, תכתבי לי מה השתנה.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const road=[
+ ["done","קניית המגרש","מגרש 1034, מצפה ימים, צפת. קרקע של רמ\"י, נקנה מכונס נכסים."],
+ ["done","משכנתא","דיסקונט. החתימה בינואר 2026, ובמרץ התיק עבר את הבדיקה המשפטית."],
+ ["done","מדידה עדכנית","נובמבר 2025, 2,000 ₪ כולל מע\"מ."],
+ ["done","תיק מידע להיתר","נפתח ב-20.11.2025 (בקשה מס' 10000524444-1) ונקלט ב-26.11.2025. בו כתוב מה מותר לבנות."],
+ ["here","תכנון הבית","שתי תוכניות: של רומנו ושל יוסי. החלטתם לעזוב את רומנו (17.8.2026), אדריכל חדש עוד לא נבחר."],
+ ["","הגשת בקשה להיתר","האדריכל מגיש לרישוי זמין. האדריכל שמענדי דיבר איתו העריך שזה יעלה כמה אלפי שקלים."],
+ ["","קונסטרוקטור ואישור ממ\"ד","תכנון שלד ובקשה לפיקוד העורף. צריך את שניהם במקביל להגשה."],
+ ["","ועדה, אגרות והיטלים","דיון ברשות הרישוי בצפת, תשלום אגרות והיטלי השבחה ופיתוח, ואז מקבלים את ההיתר."],
+ ["","תוכניות עבודה והצעות מחיר","תוכניות לביצוע, כתב כמויות, ולפחות 3 הצעות מקבלנים."],
+ ["","בנייה","שלד, ואחריו גמר. משיכת כספי המשכנתא לפי שלבי הבנייה."],
+ ["","טופס 4 וכניסה","אישור אכלוס. רק אחריו אפשר להוסיף את המדרגות החיצוניות ליחידה השנייה (לפי רומנו)."]
+];
+$('roadList').innerHTML=road.map(([s,t,d],i)=>`<li class="${s==='done'?'done':s==='here'?'here':''}"><span class="dot">${s==='done'?'✓':i+1}</span><div><b>${esc(t)}</b>${s==='here'?'<span class="tag">אנחנו כאן</span>':''}<small>${esc(d)}</small></div></li>`).join('');
+
+const todo=[
+ ["t1","לבקש את מסמך תיק המידע ואת התב\"ע של המגרש: מה מותר לבנות, כמה מטרים, קווי בניין ומדרגות"],
+ ["t2","לבדוק את ההסכם עם רומנו: כמה שולם, כמה נשאר, ומה קורה עם התוכניות ועם תיק המידע אם עוזבים אותו"],
+ ["t3","לבקש מרומנו תשובה בכתב: איזה סעיף בתב\"ע אוסר לשנות את החזית ואת המדרגות (ישראל שאל ב-17.7 ולא קיבל תשובה)"],
+ ["t4","לדבר עם 2–3 אדריכלים שבנו בשכונה ולקבל הצעת מחיר בכתב"],
+ ["t5","להחליט סופית על חלוקת הבית: איפה יחידת ההורים, והאם בקומה ‎-2 תהיה דירה או צימר"],
+ ["t6","לברר מה היו ה-1,000 ₪ לנתנאל טויטו (5.11.2026)"],
+ ["t7","לסגור עם העירייה את חשבון הארנונה על המגרש מאוגוסט (ישראל חשב שזו טעות)"]
+];
+let saved={};try{saved=JSON.parse(localStorage.getItem('house-todo')||'{}')}catch(e){}
+$('todo').innerHTML=todo.map(([id,t])=>`<li><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><label for="${id}">${esc(t)}</label></li>`).join('');
+$('todo').addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('house-todo',JSON.stringify(saved))}catch(x){}});
+
+const ask=[
+ "כמה עולה התכנון וההגשה, ומה כלול במחיר: כמה סבבי תיקונים, הדמיות, ליווי בוועדה?",
+ "האם אפשר לבנות על בסיס התוכנית של יוסי, ומה מתוכה ייכנס בזכויות שיש לנו?",
+ "האם אפשר להמשיך עם תיק המידע הקיים, או שצריך לפתוח תיק חדש?",
+ "האם הוא כולל קונסטרוקטור ובקשה לפיקוד העורף, או שצריך להזמין אותם בנפרד?",
+ "האם אפשר לבנות הכול בשלב אחד, או שחייבים שני שלבים: לפני טופס 4 ואחריו?",
+ "האם נקבל ממנו את קובצי ה-DWG, ומתי?",
+ "תוך כמה זמן הוא מגיש, ומי מטפל בדרישות התיקונים של הוועדה?"
+];
+$('ask').innerHTML=ask.map(a=>`<li>${esc(a)}</li>`).join('');
+
+const floors=[
+ {n:"קומת כניסה",r:[["מטבח","15.1 מ\"ר","9.4 מ\"ר"],["סלון","22 מ\"ר","28.6 מ\"ר"],["פינת אוכל ומבואה","10.6 מ\"ר","6.2 מ\"ר"],["שירותי אורחים","3.25 מ\"ר","1.6 מ\"ר"],["מרפסת","—","8.9 מ\"ר"]],w:"אצל יוסי שירותי האורחים קטנים מאוד (1.6 מ\"ר). לבדוק שהם תקניים."},
+ {n:"קומה ‎-1",r:[["חדרים בבית","4 (כולל ממ\"ד 10.6 מ\"ר)","4 (כולל ממ\"ד 9.4 מ\"ר)"],["חדר הורים","12 מ\"ר","12.9 מ\"ר"],["יחידה בחזית","סלון ומטבח 15 מ\"ר וחדר 10 מ\"ר","בבנייה, \"צריך לעדכן לצימר\""],["שטח לפי טבלה","—","70.5 מ\"ר בית + 47.7 מ\"ר תוספת"]],w:"לרומנו יש שתי גרסאות לקומה הזו: אחת עם חדר כביסה ואחת עם חדרון."},
+ {n:"קומה ‎-2",r:[["מה יש","חדר אחד (14.2 מ\"ר) ושירותים","דירה שלמה: 2 חדרי הורים, סלון 26.5 מ\"ר"],["שטח","כ-18 מ\"ר בנוי","39.2 מ\"ר + 84 מ\"ר תוספת"],["גינה","אדמה מתחת לבית","גינות של 57.9 ו-42.1 מ\"ר"]],w:"כאן ההבדל הגדול. צריך לבדוק שהתוספת של יוסי נכנסת בזכויות הבנייה."}
+];
+$('floors').innerHTML=floors.map(f=>`<div class="floor"><h3>${esc(f.n)}</h3><div class="row"><b>רומנו</b><b>יוסי</b></div>${f.r.map(([k,a,b])=>`<div style="margin-top:10px;font-weight:700;font-size:15px">${esc(k)}</div><div class="row" style="margin-top:2px"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}<div class="warn">${esc(f.w)}</div></div>`).join('');
+
+const iss1=["שירותי האורחים לא תקניים, והאסלה ממוקמת לא הגיוני","מדרגות באמצע המטבח","חלל לא מנוצל בסלון שאפשר להעביר למטבח"];
+const iss2=["חדר ההורים צר: אין מקום למיטות של 2 מטר. צריך מרפסת לחדר ההורים","הממ\"ד באמצע הבית. כדאי למקם אותו קרוב להר, ליד חדר הכביסה, כי אחרי שבונים אותו אי אפשר להזיז","להגביה את הממ\"ד ל-2.70 מ'","3 חדרי שירותים ומקלחת בדירה של 3 חדרים","דירה להשכרה בלי ממ\"ד קשה להשכיר","יחידת ההורים של הדירה הגדולה בקומה נפרדת מהילדים. לשקול לצרף אותה לדירה למטה או להפוך אותה לצימר קטן"];
+$('iss1').innerHTML=iss1.map(t=>`<li>${esc(t)}</li>`).join('');
+$('iss2').innerHTML=iss2.map(t=>`<li>${esc(t)}</li>`).join('');
+
+const tl=[
+ ["","4.11.2025","חיפוש מודד. ישראל: לפי המדידה הקודמת אפשר כבר להתחיל."],
+ ["","10.11.2025","רומנו שלח סקיצות ל-3 הקומות, עם \"אופציה עתידית\" לכל קומה."],
+ ["","18.11.2025","המדידה בוצעה: 2,000 ₪."],
+ ["","20.11.2025","נפתח תיק מידע להיתר. רומנו: \"אלה סקיצות, יש לכם עוד זמן לשנות\"."],
+ ["","21.11.2025","שיחה עם יוסי, ורשימת ההערות לתוכנית."],
+ ["","10.12.2025","רומנו שלח \"תוכניות לביצוע עתידי\" וביקש אישור כדי להתחיל לערוך את הבקשה להיתר."],
+ ["","5.1.2026","חתימה על המשכנתא בדיסקונט."],
+ ["","12.1.2026","רומנו רוצה לבנות בשני שלבים: לפני טופס 4 ואחריו. ישראל: לבנות הכול בשלב אחד."],
+ ["","19.1.2026","החלטה: 2 דירות וצימר."],
+ ["","28.1.2026","גרסה חדשה מרומנו: עוד חדר בקומה ‎-1, צימר עם ג'קוזי והדמיות."],
+ ["","24.2.2026","ישראל לחץ להגיש. מענדי: \"רוצים לוודא שזה המקסימום שנוכל להשיג\"."],
+ ["","30.3.2026","המשכנתא אושרה סופית."],
+ ["bad","3.5.2026","רומנו: קובצי DWG יימסרו רק אחרי התשלום הסופי וקבלת ההיתר."],
+ ["","31.5.2026","יוסי הוציא תוכנית חלופית (298 מ\"ר) והדמיית תלת-ממד."],
+ ["","29.6.2026","התוכנית של יוסי נשלחה לרומנו."],
+ ["bad","16.7.2026","רומנו: \"אפשר לשנות רק קירות פנימיים, הוועדה לא תאשר שינוי בחזית\"."],
+ ["bad","17.8.2026","החלטתם לעזוב את רומנו. השגת מספרים של אדריכלים מהשכונה."],
+ ["","30.8.2026","מענדי דיבר עם אדריכל אחר: ההגשה תעלה כמה אלפי שקלים, ובנוסף קונסטרוקטור ואישור פיקוד העורף."],
+ ["","20–27.10.2026","מענדי: \"רומנו מעצב לנו רק את מה שבהיתר\". יש עוד בעיות שלא תוקנו. נסיעה לוועדה."],
+ ["","21.12.2026","כל התוכניות נשלחו למענדי."]
+];
+$('tl').innerHTML=tl.map(([c,d,t])=>`<li class="${c}"><time>${esc(d)}</time>${esc(t)}</li>`).join('');
+
+const pay=[
+ ["עד 20.11.2025","המגרש וכל ההוצאות עד אז (כולל מודד 2,000 ₪)",490166,0],
+ ["5.1.2026","חתימה על תצהיר",150,0],
+ ["5.1.2026","חתימת נוטריון",322,0],
+ ["5.1.2026","עמלה לדיסקונט על חתימת המשכנתא",569,0],
+ ["5.11.2026","נתנאל טויטו (לא ידוע על מה)",1000,1]
+];
+let run=0;
+$('pay').innerHTML=pay.map(([d,t,s,q])=>{run+=s;return `<tr class="${q?'q':''}"><td>${esc(d)}</td><td>${esc(t)}</td><td class="n">${s.toLocaleString('he-IL')} ₪</td><td class="n">${run.toLocaleString('he-IL')} ₪</td></tr>`}).join('');
+
+const future=["אדריכל חדש: תכנון והגשה (\"כמה אלפים בודדים\" להגשה)","יתרת התשלום לרומנו, אם נשארה (לבדוק בהסכם)","קונסטרוקטור","אישור פיקוד העורף לממ\"ד","אגרות והיטלים בעירייה","ארנונה על המגרש (לבדוק אם החיוב נכון)"];
+$('future').innerHTML=future.map(t=>`<li>${esc(t)}</li>`).join('');
+
+const ppl=[["מענדי ואמונה","הבעלים. אמונה אחראית על התוכניות עד ההגשה"],["עמוס רומנו","האדריכל עד היום. פתח את תיק המידע"],["יוסי דהן","אח של אמונה, דהן סטודיו. עשה את התוכנית החלופית"],["ישראל","ליווה את המשכנתא ואת התכנון"],["עו\"ד קובי","עורך הדין בעסקת הקנייה"],["בנק דיסקונט","המשכנתא"],["יובל המודד","המדידה של נובמבר 2025"],["אדריכל חדש","עוד לא נבחר"]];
+$('ppl').innerHTML=ppl.map(([n,r])=>`<div class="p"><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
